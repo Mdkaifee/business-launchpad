@@ -1,5 +1,6 @@
 # Roadmap
 
+- [x] Add HVAC installation and maintenance images to the service card and specialist section
 - [ ] Replace unreliable automatic translation with full instant English/Arabic switching, excluding the logo
 - [ ] Add Eng. Aqeel ur rehman's portrait, department and email, and full HVAC service coverage
 

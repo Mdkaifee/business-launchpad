@@ -1,3 +1,4 @@
+import hvacInstallation from "@/assets/hvac-installation.jpg";
 import {
   Award,
   Bot,
@@ -172,7 +173,7 @@ export const SERVICE_VERTICALS: ServiceCardData[] = [
       "New air-conditioning installations and complete service for existing systems, including repairs, fault diagnosis and preventive HVAC maintenance across residential, commercial and industrial properties.",
     fullDesc:
       "Our HVAC department supports new and existing air-conditioning systems of all types, from installation and commissioning to diagnosis, repair, regular servicing and preventive maintenance.",
-    image: "/images/service-contracting.jpg",
+    image: hvacInstallation,
     icon: Fan,
     metrics: [
       { label: "AC System Types", value: "All types" },

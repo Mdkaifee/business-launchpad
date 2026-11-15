@@ -39,6 +39,8 @@ import { BackToTop, LanguageSwitcher } from "../components/site/SiteExtras";
 import { EMPTY_QUOTE, QuoteForm, type QuoteFormValues } from "../components/site/QuoteForm";
 import { useReveal } from "../hooks/use-reveal";
 import { cn } from "../lib/utils";
+import hvacInstallation from "@/assets/hvac-installation.jpg";
+import hvacMaintenance from "@/assets/hvac-maintenance.jpg";
 
 const SHELL = "mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-12";
 const PAGE_TITLE = "aliyaabdullah.com | Trading, Contracting, HVAC & IT & AI Services";
@@ -543,6 +545,22 @@ function CorporateLandingPage() {
               <Mail className="size-4" /> aqile@abdullah.com <ArrowUpRight className="size-4" />
             </a>
           </div>
+        </div>
+        <div className={cn(SHELL, "mt-14 grid gap-6 sm:grid-cols-2")}>
+          {[
+            { image: hvacInstallation, label: "New AC installation", alt: "Illustration of a technician fitting a wall-mounted split air-conditioning unit" },
+            { image: hvacMaintenance, label: "Preventive HVAC maintenance", alt: "Illustration of a technician servicing an outdoor air-conditioning condenser" },
+          ].map((service) => (
+            <figure key={service.label} data-reveal className="min-w-0">
+              <div className="aspect-[3/2] overflow-hidden rounded-lg bg-ink-soft">
+                <img src={service.image} alt={service.alt} loading="lazy" width={1536} height={1024} className="size-full object-cover" />
+              </div>
+              <figcaption className="mt-4 flex items-center gap-3 text-sm font-semibold text-ink-foreground">
+                <Fan className="size-4 shrink-0 text-emerald-light" />
+                {service.label}
+              </figcaption>
+            </figure>
+          ))}
         </div>
       </section>
 

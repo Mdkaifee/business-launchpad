@@ -56,6 +56,8 @@ export interface ServiceCardData {
   shortDesc: string;
   fullDesc: string;
   image: string;
+  imageAlt: string;
+  imageCaption: string;
   icon: typeof Ship;
   subServices: SubService[];
   metrics: { label: string; value: string }[];
@@ -72,6 +74,8 @@ export const SERVICE_VERTICALS: ServiceCardData[] = [
     fullDesc:
       "Our trading division provides multinational corporations and regional enterprises with high-efficiency procurement, audited supplier discovery, border customs compliance, and multi-modal freight coordination. We own the outcome from point of origin to final port delivery.",
     image: "/images/service-trading.jpg",
+    imageAlt: "Cargo transport and logistics illustrating international trading and supply services",
+    imageCaption: "Sourcing, freight coordination and distribution for business supplies.",
     icon: Ship,
     metrics: [
       { label: "Active Trade Hubs", value: "18+" },
@@ -123,6 +127,8 @@ export const SERVICE_VERTICALS: ServiceCardData[] = [
     fullDesc:
       "With rigorous safety records and certified project engineering superintendents, our contracting division constructs commercial pavilions, industrial campuses, and high-performance corporate infrastructure on budget and on schedule.",
     image: "/images/service-contracting.jpg",
+    imageAlt: "Commercial construction illustrating building and general contracting services",
+    imageCaption: "Construction, project coordination and facilities care.",
     icon: HardHat,
     metrics: [
       { label: "Square Footage Built", value: "2.4M sqft" },
@@ -174,6 +180,8 @@ export const SERVICE_VERTICALS: ServiceCardData[] = [
     fullDesc:
       "Our HVAC department supports new and existing air-conditioning systems of all types, from installation and commissioning to diagnosis, repair, regular servicing and preventive maintenance.",
     image: hvacInstallation,
+    imageAlt: "Service illustration: technician on a stepladder fitting a wall-mounted split air-conditioning unit",
+    imageCaption: "New AC installations, repairs and maintenance for all system types.",
     icon: Fan,
     metrics: [
       { label: "AC System Types", value: "All types" },
@@ -201,6 +209,8 @@ export const SERVICE_VERTICALS: ServiceCardData[] = [
     fullDesc:
       "We design and build websites, mobile apps, ERP platforms and custom software. Our hospitality work includes a dynamic QR menu system that lets teams update table menus centrally and publish changes to guests in real time.",
     image: "/images/service-it.jpg",
+    imageAlt: "Technology workspace illustrating software development and digital business services",
+    imageCaption: "Websites, mobile applications, business software and AI solutions.",
     icon: Cpu,
     metrics: [
       { label: "Deployed Systems", value: "140+" },

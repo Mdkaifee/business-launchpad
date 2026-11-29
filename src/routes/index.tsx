@@ -39,8 +39,8 @@ import { BackToTop, LanguageSwitcher } from "../components/site/SiteExtras";
 import { EMPTY_QUOTE, QuoteForm, type QuoteFormValues } from "../components/site/QuoteForm";
 import { useReveal } from "../hooks/use-reveal";
 import { cn } from "../lib/utils";
-import hvacInstallation from "@/assets/hvac-installation.jpg";
-import hvacMaintenance from "@/assets/hvac-maintenance.jpg";
+import { HVAC_IMAGE_STORIES } from "@/components/site/service-imagery";
+import { VisualServices } from "@/components/site/VisualServices";
 
 const SHELL = "mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-12";
 const PAGE_TITLE = "aliyaabdullah.com | Trading, Contracting, HVAC & IT & AI Services";
@@ -438,7 +438,7 @@ function CorporateLandingPage() {
           <div className="max-w-2xl" data-reveal>
             <SectionLabel>Core verticals</SectionLabel>
             <h2 className="mt-4 font-serif text-4xl font-medium leading-[1.05] sm:text-6xl">
-              Three pillars of capability.{" "}
+              Four pillars of capability.{" "}
               <span className="italic font-light text-brand-gradient">One unified team.</span>
             </h2>
             <p className="mt-5 text-base leading-relaxed text-muted-foreground">
@@ -446,7 +446,7 @@ function CorporateLandingPage() {
             </p>
           </div>
 
-          <div className="mt-16 grid gap-8 md:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-16 grid gap-8 md:grid-cols-2">
             {SERVICE_VERTICALS.map((vertical, i) => {
               const Icon = vertical.icon;
               return (
@@ -459,7 +459,7 @@ function CorporateLandingPage() {
                   <div className="relative aspect-[4/3] overflow-hidden bg-ink">
                     <img
                       src={vertical.image}
-                      alt={vertical.title}
+                      alt={vertical.imageAlt}
                       loading="lazy"
                       className="size-full object-cover transition duration-[1.2s] ease-out group-hover:scale-110"
                     />
@@ -476,6 +476,7 @@ function CorporateLandingPage() {
                   </div>
 
                   <div className="flex flex-1 flex-col p-7">
+                    <p className="mb-4 text-xs leading-relaxed text-muted-foreground">{vertical.imageCaption}</p>
                     <h3 className="font-serif text-3xl font-semibold">{vertical.title}</h3>
                     <p className="mt-1 text-[11px] font-bold tracking-[0.16em] text-emerald uppercase">{vertical.headline}</p>
                     <p className="mt-4 text-sm leading-relaxed text-muted-foreground">{vertical.shortDesc}</p>
@@ -509,6 +510,8 @@ function CorporateLandingPage() {
           </div>
         </div>
       </section>
+
+      <VisualServices onQuote={(vertical) => openQuote({ vertical })} />
 
       {/* HVAC SPECIALIST */}
       <section id="hvac-specialist" className="relative overflow-hidden bg-ink py-20 text-ink-foreground lg:py-24">
@@ -547,21 +550,19 @@ function CorporateLandingPage() {
           </div>
         </div>
         <div className={cn(SHELL, "mt-14 grid gap-6 sm:grid-cols-2")}>
-          {[
-            { image: hvacInstallation, label: "New AC installation", alt: "Illustration of a technician fitting a wall-mounted split air-conditioning unit" },
-            { image: hvacMaintenance, label: "Preventive HVAC maintenance", alt: "Illustration of a technician servicing an outdoor air-conditioning condenser" },
-          ].map((service) => (
-            <figure key={service.label} data-reveal className="min-w-0">
+          {HVAC_IMAGE_STORIES.map((service) => (
+            <figure key={service.title} data-reveal className="min-w-0">
               <div className="aspect-[3/2] overflow-hidden rounded-lg bg-ink-soft">
                 <img src={service.image} alt={service.alt} loading="lazy" width={1536} height={1024} className="size-full object-cover" />
               </div>
-              <figcaption className="mt-4 flex items-center gap-3 text-sm font-semibold text-ink-foreground">
-                <Fan className="size-4 shrink-0 text-emerald-light" />
-                {service.label}
+              <figcaption className="mt-4 text-sm text-ink-foreground">
+                <span className="flex items-center gap-3 font-semibold"><Fan className="size-4 shrink-0 text-emerald-light" />{service.title}</span>
+                <span className="mt-2 block leading-relaxed text-ink-muted">{service.caption}</span>
               </figcaption>
             </figure>
           ))}
         </div>
+        <p className={cn(SHELL, "mt-6 text-xs text-ink-muted")}>HVAC service illustrations; not photographs of our team at work.</p>
       </section>
 
       {/* ------------------------------------------------------------------ */}
@@ -1067,9 +1068,12 @@ function CorporateLandingPage() {
                 {activeServiceModal.headline}
               </DialogDescription>
             </DialogHeader>
-            <div className="relative mt-2 aspect-[16/7] overflow-hidden rounded-2xl">
-              <img src={activeServiceModal.image} alt={activeServiceModal.title} className="size-full object-cover" />
-            </div>
+            <figure className="mt-2">
+              <div className="aspect-[16/7] overflow-hidden rounded-lg">
+                <img src={activeServiceModal.image} alt={activeServiceModal.imageAlt} className="size-full object-cover" />
+              </div>
+              <figcaption className="mt-2 text-xs leading-relaxed text-muted-foreground">{activeServiceModal.imageCaption}</figcaption>
+            </figure>
             <p className="text-sm leading-relaxed text-muted-foreground">{activeServiceModal.fullDesc}</p>
             <div className="grid grid-cols-3 gap-2">
               {activeServiceModal.metrics.map((m) => (

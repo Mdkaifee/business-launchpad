@@ -39,7 +39,7 @@ import { BackToTop, LanguageSwitcher } from "../components/site/SiteExtras";
 import { EMPTY_QUOTE, QuoteForm, type QuoteFormValues } from "../components/site/QuoteForm";
 import { useReveal } from "../hooks/use-reveal";
 import { cn } from "../lib/utils";
-import { HVAC_IMAGE_STORIES } from "@/components/site/service-imagery";
+import { HVAC_IMAGE_STORIES, getServiceIllustration, PROCESS_IMAGE_STORIES, PARTNER_IMAGES } from "@/components/site/service-imagery";
 import { VisualServices } from "@/components/site/VisualServices";
 
 const SHELL = "mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-12";
@@ -568,7 +568,7 @@ function CorporateLandingPage() {
       {/* ------------------------------------------------------------------ */}
       {/* DETAILED SCOPE                                                     */}
       {/* ------------------------------------------------------------------ */}
-      <section className="py-24 lg:py-32">
+      <section id="service-details" className="py-24 lg:py-32">
         <div className={SHELL}>
           <div className="flex flex-col justify-between gap-8 md:flex-row md:items-end" data-reveal>
             <div>
@@ -583,14 +583,18 @@ function CorporateLandingPage() {
               .flatMap((v) => v.subServices.map((sub) => ({ ...sub, parentTitle: v.title, parentVertical: v.id })))
               .map((service, i) => {
                 const SubIcon = service.icon;
+                const illustration = getServiceIllustration(service.parentVertical, service.name);
                 return (
                   <div
                     key={`${servicesTab}-${service.name}`}
                     data-reveal
                     style={delay((i % 3) * 100)}
-                    className="group relative flex flex-col overflow-hidden rounded-2xl border border-border bg-card p-7 transition duration-500 hover:-translate-y-1 hover:border-emerald/40 hover:shadow-elegant"
+                    className="group relative flex flex-col overflow-hidden rounded-lg border border-border bg-card transition duration-500 hover:-translate-y-1 hover:border-emerald/40 hover:shadow-elegant"
                   >
-                    <div className="pointer-events-none absolute -right-16 -top-16 size-40 rounded-full bg-emerald/0 blur-2xl transition duration-700 group-hover:bg-emerald/15" />
+                    <div className="aspect-[3/2] overflow-hidden bg-secondary">
+                      <img src={illustration.image} alt={illustration.alt} loading="lazy" width={1536} height={1024} className="size-full object-cover transition duration-500 group-hover:scale-105" />
+                    </div>
+                    <div className="flex flex-1 flex-col p-7">
                     <div className="flex items-center justify-between">
                       <span className="flex size-12 items-center justify-center rounded-xl bg-secondary text-foreground transition duration-500 group-hover:bg-emerald group-hover:text-accent-foreground">
                         <SubIcon className="size-5" />
@@ -616,6 +620,7 @@ function CorporateLandingPage() {
                         Inquire <ArrowRight className="size-3.5 transition-transform group-hover:translate-x-1" />
                       </button>
                     </div>
+                    </div>
                   </div>
                 );
               })}
@@ -624,7 +629,7 @@ function CorporateLandingPage() {
       </section>
 
       {/* HOW WE WORK + INDUSTRIES */}
-      <section className="relative overflow-hidden bg-ink py-24 text-ink-foreground lg:py-32">
+      <section id="how-we-work" className="relative overflow-hidden bg-ink py-24 text-ink-foreground lg:py-32">
         <div className={SHELL}>
           <div data-reveal>
             <SectionLabel>How we work</SectionLabel>
@@ -633,16 +638,14 @@ function CorporateLandingPage() {
             </h2>
           </div>
           <div className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-            {[
-              ["01", "Listen", "We meet you, understand the goal, budget and timeline, and visit the site if needed."],
-              ["02", "Plan", "You receive a clear scope, schedule and written quotation before any work begins."],
-              ["03", "Deliver", "Our team sources, builds or develops, with regular progress updates along the way."],
-              ["04", "Support", "After handover we stay available for maintenance, re-orders and future phases."],
-            ].map(([n, t, d], i) => (
-              <div key={n} data-reveal style={delay(i * 100)} className="rounded-2xl border border-ink-border bg-ink-soft p-7 transition duration-500 hover:-translate-y-1 hover:border-emerald/50">
-                <span className="font-serif text-5xl text-emerald-light">{n}</span>
-                <h3 className="mt-4 text-xl font-bold">{t}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-ink-muted">{d}</p>
+            {PROCESS_IMAGE_STORIES.map((step, i) => (
+              <div key={step.number} data-reveal style={delay(i * 100)} className="overflow-hidden rounded-lg border border-ink-border bg-ink-soft transition duration-500 hover:-translate-y-1 hover:border-emerald/50">
+                <div className="aspect-[3/2] overflow-hidden"><img src={step.image} alt={step.alt} loading="lazy" width={1536} height={1024} className="size-full object-cover" /></div>
+                <div className="p-6">
+                  <span className="font-serif text-4xl text-emerald-light">{step.number}</span>
+                  <h3 className="mt-3 text-xl font-bold">{step.title}</h3>
+                  <p className="mt-2 text-sm leading-relaxed text-ink-muted">{step.description}</p>
+                </div>
               </div>
             ))}
           </div>
@@ -785,13 +788,16 @@ function CorporateLandingPage() {
           <div className="mt-16 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {WHY_CHOOSE_US_POINTS.map((point, i) => {
               const Icon = point.icon;
+              const illustration = PARTNER_IMAGES[i];
               return (
                 <div
                   key={point.number}
                   data-reveal
                   style={delay(i * 120)}
-                  className="group relative overflow-hidden rounded-3xl border border-ink-border bg-ink-soft/70 p-7 transition duration-500 hover:-translate-y-2 hover:border-emerald/60"
+                  className="group relative overflow-hidden rounded-lg border border-ink-border bg-ink-soft/70 transition duration-500 hover:-translate-y-2 hover:border-emerald/60"
                 >
+                  {illustration && <div className="aspect-[3/2] overflow-hidden"><img src={illustration.image} alt={illustration.alt} loading="lazy" width={1536} height={1024} className="size-full object-cover" /></div>}
+                  <div className="p-7">
                   <div className="absolute inset-x-0 top-0 h-px origin-left scale-x-0 bg-brand-gradient transition-transform duration-700 group-hover:scale-x-100" />
                   <div className="flex items-center justify-between">
                     <span className="font-serif text-5xl font-light text-brand-gradient">{point.number}</span>
@@ -801,6 +807,7 @@ function CorporateLandingPage() {
                   </div>
                   <h3 className="mt-8 font-serif text-xl font-semibold">{point.title}</h3>
                   <p className="mt-3 text-sm leading-relaxed text-ink-muted">{point.desc}</p>
+                  </div>
                 </div>
               );
             })}

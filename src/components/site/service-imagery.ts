@@ -7,6 +7,39 @@ import hvacDiagnosis from "@/assets/hvac-repair-diagnosis.jpg";
 import hvacDuctwork from "@/assets/hvac-commercial-ductwork.jpg";
 import productSourcing from "@/assets/trading-product-sourcing.jpg";
 import mobileDevelopment from "@/assets/mobile-app-development.jpg";
+import type { ServiceVertical } from "./data";
+
+const SOURCING_IMAGE = { image: productSourcing, alt: "Service illustration: specialist inspecting industrial fittings and electrical supplies" };
+const PLANNING_IMAGE = { image: contractingPlanning, alt: "Service illustration: site engineers reviewing construction plans" };
+const SUPPLY_IMAGE = { image: tradingInspection, alt: "Service illustration: warehouse specialist checking supplies before distribution" };
+const SOFTWARE_IMAGE = { image: digitalSolutions, alt: "Service illustration: business dashboard on a laptop beside a mobile restaurant menu" };
+const MOBILE_IMAGE = { image: mobileDevelopment, alt: "Service illustration: designer reviewing mobile app screens on a phone and monitor" };
+const MAINTENANCE_IMAGE = { image: hvacMaintenance, alt: "Service illustration: technician checking an outdoor air-conditioning condenser" };
+
+const SERVICE_IMAGES: Record<ServiceVertical, { image: string; alt: string }> = {
+  trading: SOURCING_IMAGE,
+  contracting: PLANNING_IMAGE,
+  hvac: { image: hvacInstallation, alt: "Service illustration: technician installing a wall-mounted air-conditioning unit" },
+  it: SOFTWARE_IMAGE,
+};
+
+export function getServiceIllustration(vertical: ServiceVertical, name: string) {
+  if (name === "Import & Export") return { image: "/images/service-trading.jpg", alt: "Cargo transport illustrating import and export logistics" };
+  if (name === "Supply & Distribution") return SUPPLY_IMAGE;
+  if (name === "Maintenance Services") return MAINTENANCE_IMAGE;
+  if (name === "Construction Services") return { image: "/images/service-contracting.jpg", alt: "Commercial construction illustrating structural building work" };
+  if (name === "Mobile App Development" || name === "UI/UX Design") return MOBILE_IMAGE;
+  return SERVICE_IMAGES[vertical];
+}
+
+export const PROCESS_IMAGE_STORIES = [
+  { ...PLANNING_IMAGE, number: "01", title: "Listen", description: "We meet you, understand the goal, budget and timeline, and visit the site if needed." },
+  { ...MOBILE_IMAGE, number: "02", title: "Plan", description: "You receive a clear scope, schedule and written quotation before any work begins." },
+  { ...SUPPLY_IMAGE, number: "03", title: "Deliver", description: "Our team sources, builds or develops, with regular progress updates along the way." },
+  { ...MAINTENANCE_IMAGE, number: "04", title: "Support", description: "After handover we stay available for maintenance, re-orders and future phases." },
+];
+
+export const PARTNER_IMAGES = [PLANNING_IMAGE, SUPPLY_IMAGE, { image: hvacDuctwork, alt: "Service illustration: technician inspecting commercial ventilation ductwork" }, SOFTWARE_IMAGE];
 
 export const HVAC_IMAGE_STORIES = [
   {

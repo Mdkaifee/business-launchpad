@@ -1,5 +1,6 @@
 # Roadmap
 
+- [x] Expand HVAC and business galleries with four additional captioned service illustrations
 - [x] Add descriptive HVAC captions and alt text, plus image-led trading, contracting and technology service content
 - [x] Add HVAC installation and maintenance images to the service card and specialist section
 - [ ] Replace unreliable automatic translation with full instant English/Arabic switching, excluding the logo

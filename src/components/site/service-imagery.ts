@@ -3,6 +3,10 @@ import hvacMaintenance from "@/assets/hvac-maintenance.jpg";
 import tradingInspection from "@/assets/trading-supply-inspection.jpg";
 import contractingPlanning from "@/assets/contracting-site-planning.jpg";
 import digitalSolutions from "@/assets/digital-business-solutions.jpg";
+import hvacDiagnosis from "@/assets/hvac-repair-diagnosis.jpg";
+import hvacDuctwork from "@/assets/hvac-commercial-ductwork.jpg";
+import productSourcing from "@/assets/trading-product-sourcing.jpg";
+import mobileDevelopment from "@/assets/mobile-app-development.jpg";
 
 export const HVAC_IMAGE_STORIES = [
   {
@@ -16,6 +20,33 @@ export const HVAC_IMAGE_STORIES = [
     title: "Preventive HVAC maintenance",
     caption: "Routine servicing and fault checks to keep existing AC systems running reliably.",
     alt: "Service illustration: technician checking refrigerant pressure with manifold gauges beside rooftop outdoor AC condenser units",
+  },
+  {
+    image: hvacDiagnosis,
+    title: "AC repairs & fault diagnosis",
+    caption: "Identify cooling and electrical faults before carrying out the right repair.",
+    alt: "Service illustration: technician using a multimeter to inspect an opened wall-mounted AC unit with filters and electrical components visible",
+  },
+  {
+    image: hvacDuctwork,
+    title: "Commercial cooling & ventilation",
+    caption: "Installation and care for ducted cooling systems in commercial properties.",
+    alt: "Service illustration: technician on a guarded work platform inspecting silver ventilation ducts and ceiling outlets in a commercial office",
+  },
+];
+
+export const BUSINESS_DETAIL_IMAGES = [
+  {
+    image: productSourcing,
+    title: "The right supplies for the job",
+    caption: "Sourcing industrial fittings, equipment and electrical supplies to match your requirements.",
+    alt: "Service illustration: procurement specialist comparing metal pipe fittings beside valves, electrical components and a digital checklist",
+  },
+  {
+    image: mobileDevelopment,
+    title: "Mobile experiences built around you",
+    caption: "Custom app design and development for customer bookings and everyday business workflows.",
+    alt: "Service illustration: designer comparing a booking app on a smartphone with matching mobile screen designs on a desktop monitor",
   },
 ];
 

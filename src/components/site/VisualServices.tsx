@@ -1,7 +1,7 @@
 import { ArrowUpRight, CheckCircle2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import type { ServiceVertical } from "./data";
-import { BUSINESS_IMAGE_STORIES } from "./service-imagery";
+import { BUSINESS_DETAIL_IMAGES, BUSINESS_IMAGE_STORIES } from "./service-imagery";
 
 export function VisualServices({ onQuote }: { onQuote: (vertical: ServiceVertical) => void }) {
   return (
@@ -28,6 +28,19 @@ export function VisualServices({ onQuote }: { onQuote: (vertical: ServiceVertica
               </ul>
               <Button variant="outline" onClick={() => onQuote(story.vertical)} className="mt-auto self-start">Discuss your project <ArrowUpRight /></Button>
             </article>
+          ))}
+        </div>
+        <div className="mt-14 grid gap-8 border-t border-border pt-12 sm:grid-cols-2">
+          {BUSINESS_DETAIL_IMAGES.map((story) => (
+            <figure key={story.title} data-reveal className="min-w-0">
+              <div className="aspect-[3/2] overflow-hidden rounded-lg bg-secondary">
+                <img src={story.image} alt={story.alt} loading="lazy" width={1536} height={1024} className="size-full object-cover" />
+              </div>
+              <figcaption className="mt-5">
+                <h3 className="font-serif text-2xl font-semibold">{story.title}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{story.caption}</p>
+              </figcaption>
+            </figure>
           ))}
         </div>
         <p className="mt-8 text-xs text-muted-foreground">Service illustrations; not photographs of completed client projects.</p>

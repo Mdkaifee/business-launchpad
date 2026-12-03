@@ -39,7 +39,7 @@ import { BackToTop, LanguageSwitcher } from "../components/site/SiteExtras";
 import { EMPTY_QUOTE, QuoteForm, type QuoteFormValues } from "../components/site/QuoteForm";
 import { useReveal } from "../hooks/use-reveal";
 import { cn } from "../lib/utils";
-import { HVAC_IMAGE_STORIES, getServiceIllustration, PROCESS_IMAGE_STORIES, PARTNER_IMAGES } from "@/components/site/service-imagery";
+import { HVAC_IMAGE_STORIES, getDetailReference, PROCESS_IMAGE_STORIES, PARTNER_REFERENCES, PROCESS_REFERENCES, INDUSTRY_REFERENCES, FAQ_REFERENCE } from "@/components/site/service-imagery";
 import { VisualServices } from "@/components/site/VisualServices";
 
 const SHELL = "mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-12";
@@ -583,7 +583,7 @@ function CorporateLandingPage() {
               .flatMap((v) => v.subServices.map((sub) => ({ ...sub, parentTitle: v.title, parentVertical: v.id })))
               .map((service, i) => {
                 const SubIcon = service.icon;
-                const illustration = getServiceIllustration(service.parentVertical, service.name);
+                const illustration = getDetailReference(service.parentVertical, service.name);
                 return (
                   <div
                     key={`${servicesTab}-${service.name}`}
@@ -640,7 +640,7 @@ function CorporateLandingPage() {
           <div className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {PROCESS_IMAGE_STORIES.map((step, i) => (
               <div key={step.number} data-reveal style={delay(i * 100)} className="overflow-hidden rounded-lg border border-ink-border bg-ink-soft transition duration-500 hover:-translate-y-1 hover:border-emerald/50">
-                <div className="aspect-[3/2] overflow-hidden"><img src={step.image} alt={step.alt} loading="lazy" width={1536} height={1024} className="size-full object-cover" /></div>
+                <div className="aspect-[3/2] overflow-hidden"><img src={PROCESS_REFERENCES[i]?.image ?? step.image} alt={PROCESS_REFERENCES[i]?.alt ?? step.alt} loading="lazy" width={1536} height={1024} className="size-full object-cover" /></div>
                 <div className="p-6">
                   <span className="font-serif text-4xl text-emerald-light">{step.number}</span>
                   <h3 className="mt-3 text-xl font-bold">{step.title}</h3>
@@ -652,11 +652,16 @@ function CorporateLandingPage() {
 
           <div className="mt-24" data-reveal>
             <SectionLabel>Industries we serve</SectionLabel>
-            <div className="mt-8 flex flex-wrap gap-3">
-              {["Construction & real estate", "Retail & wholesale", "Hospitality", "Healthcare", "Education", "Government suppliers", "Logistics", "Manufacturing", "Startups & SMEs", "Oil & gas services"].map((x) => (
-                <span key={x} className="rounded-full border border-ink-border bg-ink-soft px-5 py-2.5 text-sm font-medium transition hover:border-emerald hover:text-emerald-light">
-                  {x}
-                </span>
+            <p className="mt-4 max-w-2xl text-sm leading-relaxed text-ink-muted">The sectors we support every day, from supplies and building work to cooling and software.</p>
+            <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+              {INDUSTRY_REFERENCES.map((x) => (
+                <div key={x.title} className="overflow-hidden rounded-lg border border-ink-border bg-ink-soft transition hover:border-emerald/50">
+                  <div className="aspect-[3/2] overflow-hidden"><img src={x.image} alt={x.alt} loading="lazy" width={1536} height={1024} className="size-full object-cover" /></div>
+                  <div className="p-5">
+                    <h3 className="font-semibold">{x.title}</h3>
+                    <p className="mt-1 text-sm leading-relaxed text-ink-muted">{x.text}</p>
+                  </div>
+                </div>
               ))}
             </div>
           </div>
@@ -669,6 +674,7 @@ function CorporateLandingPage() {
           <div data-reveal>
             <SectionLabel>Questions</SectionLabel>
             <h2 className="mt-4 font-serif text-4xl font-medium sm:text-6xl">Frequently asked.</h2>
+            <img src={FAQ_REFERENCE.image} alt={FAQ_REFERENCE.alt} loading="lazy" width={1536} height={1024} className="mt-8 aspect-[3/2] w-full rounded-lg object-cover" />
           </div>
           <div className="divide-y divide-border rounded-2xl border border-border bg-card" data-reveal>
             {[
@@ -676,6 +682,11 @@ function CorporateLandingPage() {
               ["Can one company handle trading, building and IT for me?", "Yes. That is our purpose: one contact and one contract for supplies, contracting work and technology."],
               ["How do I get a price?", "Send a quote request below. We reply with questions or a written quotation."],
               ["Do you work with small businesses?", "Yes. We work with individuals, small businesses and large companies alike."],
+              ["Which air-conditioning systems do you handle?", "Split, window, cassette, ducted, package units and central systems, for installation, repair and maintenance."],
+              ["Do you offer maintenance contracts?", "Yes. We can arrange scheduled AC and facility maintenance visits for homes, offices and commercial sites."],
+              ["Can you build a website or app for my business?", "Yes. We design and build websites, mobile apps, QR menus and custom business software."],
+              ["Can you source products from abroad?", "Yes. We help find suppliers, check products and coordinate import, export and delivery."],
+              ["How quickly do you reply?", "We aim to reply to every enquiry by email or phone as soon as possible on working days."],
             ].map(([q, a]) => (
               <details key={q} className="group p-6">
                 <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-semibold">
@@ -788,7 +799,7 @@ function CorporateLandingPage() {
           <div className="mt-16 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {WHY_CHOOSE_US_POINTS.map((point, i) => {
               const Icon = point.icon;
-              const illustration = PARTNER_IMAGES[i];
+              const illustration = PARTNER_REFERENCES[i];
               return (
                 <div
                   key={point.number}

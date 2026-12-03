@@ -1,8 +1,8 @@
 # Roadmap
 
-- [ ] Give text-heavy sections distinct reference images and add practical service content
+- [x] Give text-heavy sections distinct reference images and add practical service content
 
-- [ ] Add relevant images inside detailed service, process and partnership cards
+- [x] Add relevant images inside detailed service, process and partnership cards
 - [x] Expand HVAC and business galleries with four additional captioned service illustrations
 - [x] Add descriptive HVAC captions and alt text, plus image-led trading, contracting and technology service content
 - [x] Add HVAC installation and maintenance images to the service card and specialist section

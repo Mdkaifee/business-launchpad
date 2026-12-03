@@ -112,3 +112,56 @@ export const BUSINESS_IMAGE_STORIES = [
     examples: ["Websites & mobile applications", "ERP & custom business software", "QR menus, AI & automation"],
   },
 ];
+const refs = import.meta.glob<string>("../../assets/reference-*.jpg", { eager: true, import: "default" });
+const ref = (name: string) => refs[`../../assets/reference-${name}.jpg`] ?? "";
+
+/** One distinct reference image per detailed service card. */
+const DETAIL_REFERENCES: Record<string, { image: string; alt: string }> = {
+  "General Trading": { image: ref("trading-construction-1"), alt: "Reference image: team reviewing tools and equipment stock in a trading showroom" },
+  "Import & Export": { image: ref("trading-construction-2"), alt: "Reference image: logistics officer checking shipping documents at a container port" },
+  "Product Sourcing": { image: ref("trading-construction-3"), alt: "Reference image: specialists inspecting industrial valves and electrical parts" },
+  "Supply & Distribution": { image: ref("trading-construction-4"), alt: "Reference image: forklift loading boxed supplies onto a delivery truck" },
+  "General Contracting": { image: ref("trading-construction-5"), alt: "Reference image: site manager directing contractors at a building project" },
+  "Construction Services": { image: ref("trading-construction-6"), alt: "Reference image: workers installing metal framing inside a new building" },
+  "Project Support": { image: ref("trading-construction-7"), alt: "Reference image: surveyor setting out a construction site with a total station" },
+  "Maintenance Services": { image: ref("trading-construction-8"), alt: "Reference image: technician maintaining an electrical distribution panel" },
+  "AC Installation & HVAC Maintenance": { image: ref("trading-construction-9"), alt: "Reference image: technician servicing a ceiling cassette air conditioner" },
+  "Website Development": { image: ref("digital-process-1"), alt: "Reference image: business owner reviewing a new company website on a desktop" },
+  "Mobile App Development": { image: ref("digital-process-2"), alt: "Reference image: developer testing a mobile app on two smartphones" },
+  "UI/UX Design": { image: ref("digital-process-3"), alt: "Reference image: designer sketching app wireframes and colour cards" },
+  "Artificial Intelligence (AI)": { image: ref("digital-process-4"), alt: "Reference image: engineer building an AI workflow on screen" },
+  "Custom Software Development": { image: ref("digital-process-5"), alt: "Reference image: team reviewing a custom inventory dashboard" },
+  "Business Automation": { image: ref("digital-process-6"), alt: "Reference image: paper document turned into an automated digital approval flow" },
+};
+
+export function getDetailReference(vertical: ServiceVertical, name: string) {
+  return DETAIL_REFERENCES[name] ?? getServiceIllustration(vertical, name);
+}
+
+export const PROCESS_REFERENCES = [
+  { image: ref("team-support-8"), alt: "Reference image: client and team discussing material samples and requirements" },
+  { image: ref("digital-process-7"), alt: "Reference image: project planner presenting drawings and a written scope to a client" },
+  { image: ref("team-support-3"), alt: "Reference image: warehouse coordinator checking a delivery with a tablet" },
+  { image: ref("team-support-1"), alt: "Reference image: technician reviewing an after-service report with the client" },
+];
+
+export const PARTNER_REFERENCES = [
+  { image: ref("team-support-6"), alt: "Reference image: account manager walking a client through one contract" },
+  { image: ref("team-support-2"), alt: "Reference image: coordination meeting with a project timeline on screen" },
+  { image: ref("team-support-5"), alt: "Reference image: operations team monitoring systems in a control room" },
+  { image: ref("team-support-9"), alt: "Reference image: modern corporate office building exterior" },
+];
+
+export const INDUSTRY_REFERENCES = [
+  { title: "Construction & real estate", text: "Fit-outs, materials and site support for builders and property owners.", image: ref("industries-1"), alt: "Reference image: technician fitting shelving in a new commercial unit" },
+  { title: "Retail & wholesale", text: "Stock sourcing, store systems and shop maintenance.", image: ref("industries-2"), alt: "Reference image: well-stocked retail store with checkout counter" },
+  { title: "Hospitality & restaurants", text: "QR menus, ordering apps, cooling and kitchen supplies.", image: ref("industries-3"), alt: "Reference image: guest scanning a QR menu at a restaurant table" },
+  { title: "Offices & clinics", text: "Air-conditioning, fit-out and IT for workplaces and clinics.", image: ref("industries-4"), alt: "Reference image: bright reception area with ceiling air-conditioning" },
+  { title: "Education & training", text: "Classroom technology, cooling and facility upkeep.", image: ref("industries-5"), alt: "Reference image: computer training room with students and instructor" },
+  { title: "Logistics & warehousing", text: "Storage supplies, distribution and inventory software.", image: ref("industries-6"), alt: "Reference image: organised warehouse racks of boxed products" },
+  { title: "Government & public projects", text: "Approved suppliers and site inspections to project standards.", image: ref("industries-7"), alt: "Reference image: engineer taking site measurements for a client" },
+  { title: "Manufacturing & industry", text: "Industrial parts, quality checks and maintenance.", image: ref("industries-8"), alt: "Reference image: inspector measuring a machined metal part" },
+  { title: "Startups & SMEs", text: "Websites, business software and growth support.", image: ref("industries-9"), alt: "Reference image: adviser presenting a business dashboard to a founder" },
+];
+
+export const FAQ_REFERENCE = { image: ref("team-support-7"), alt: "Reference image: support advisor answering a customer call" };

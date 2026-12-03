@@ -347,3 +347,18 @@ iframe.goog-te-banner-frame,
 body {
   top: 0 !important;
 }
+
+/* Soft emerald glow ring for picture cards */
+@utility luxe-card {
+  position: relative;
+  box-shadow: 0 1px 0 0 color-mix(in oklab, var(--silver) 25%, transparent) inset, 0 20px 50px -30px color-mix(in oklab, var(--emerald) 45%, transparent);
+  transition: transform 500ms cubic-bezier(.2,.7,.2,1), box-shadow 500ms, border-color 500ms;
+  &:hover {
+    box-shadow: 0 1px 0 0 color-mix(in oklab, var(--silver) 40%, transparent) inset, 0 30px 70px -28px color-mix(in oklab, var(--emerald) 70%, transparent);
+  }
+}
+@utility img-zoom {
+  transition: transform 900ms cubic-bezier(.2,.7,.2,1), filter 900ms;
+  filter: saturate(0.95);
+  .group:hover & { transform: scale(1.06); filter: saturate(1.1); }
+}

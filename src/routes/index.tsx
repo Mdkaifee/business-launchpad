@@ -553,7 +553,7 @@ function CorporateLandingPage() {
           {HVAC_IMAGE_STORIES.map((service) => (
             <figure key={service.title} data-reveal className="min-w-0">
               <div className="aspect-[3/2] overflow-hidden rounded-lg bg-ink-soft">
-                <img src={service.image} alt={service.alt} loading="lazy" width={1536} height={1024} className="size-full object-cover" />
+                <img src={service.image} alt={service.alt} loading="lazy" width={1536} height={1024} className="img-zoom size-full object-cover" />
               </div>
               <figcaption className="mt-4 text-sm text-ink-foreground">
                 <span className="flex items-center gap-3 font-semibold"><Fan className="size-4 shrink-0 text-emerald-light" />{service.title}</span>
@@ -589,7 +589,7 @@ function CorporateLandingPage() {
                     key={`${servicesTab}-${service.name}`}
                     data-reveal
                     style={delay((i % 3) * 100)}
-                    className="group relative flex flex-col overflow-hidden rounded-lg border border-border bg-card transition duration-500 hover:-translate-y-1 hover:border-emerald/40 hover:shadow-elegant"
+                    className="group luxe-card relative flex flex-col overflow-hidden rounded-2xl border border-border bg-card transition duration-500 hover:-translate-y-1 hover:border-emerald/40 hover:shadow-elegant"
                   >
                     <div className="aspect-[3/2] overflow-hidden bg-secondary">
                       <img src={illustration.image} alt={illustration.alt} loading="lazy" width={1536} height={1024} className="size-full object-cover transition duration-500 group-hover:scale-105" />
@@ -639,8 +639,8 @@ function CorporateLandingPage() {
           </div>
           <div className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {PROCESS_IMAGE_STORIES.map((step, i) => (
-              <div key={step.number} data-reveal style={delay(i * 100)} className="overflow-hidden rounded-lg border border-ink-border bg-ink-soft transition duration-500 hover:-translate-y-1 hover:border-emerald/50">
-                <div className="aspect-[3/2] overflow-hidden"><img src={PROCESS_REFERENCES[i]?.image ?? step.image} alt={PROCESS_REFERENCES[i]?.alt ?? step.alt} loading="lazy" width={1536} height={1024} className="size-full object-cover" /></div>
+              <div key={step.number} data-reveal style={delay(i * 100)} className="group luxe-card overflow-hidden rounded-2xl border border-ink-border bg-ink-soft transition duration-500 hover:-translate-y-1 hover:border-emerald/50">
+                <div className="aspect-[3/2] overflow-hidden"><img src={PROCESS_REFERENCES[i]?.image ?? step.image} alt={PROCESS_REFERENCES[i]?.alt ?? step.alt} loading="lazy" width={1536} height={1024} className="img-zoom size-full object-cover" /></div>
                 <div className="p-6">
                   <span className="font-serif text-4xl text-emerald-light">{step.number}</span>
                   <h3 className="mt-3 text-xl font-bold">{step.title}</h3>
@@ -655,8 +655,8 @@ function CorporateLandingPage() {
             <p className="mt-4 max-w-2xl text-sm leading-relaxed text-ink-muted">The sectors we support every day, from supplies and building work to cooling and software.</p>
             <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
               {INDUSTRY_REFERENCES.map((x) => (
-                <div key={x.title} className="overflow-hidden rounded-lg border border-ink-border bg-ink-soft transition hover:border-emerald/50">
-                  <div className="aspect-[3/2] overflow-hidden"><img src={x.image} alt={x.alt} loading="lazy" width={1536} height={1024} className="size-full object-cover" /></div>
+                <div key={x.title} className="group luxe-card overflow-hidden rounded-2xl border border-ink-border bg-ink-soft transition hover:border-emerald/50">
+                  <div className="aspect-[3/2] overflow-hidden"><img src={x.image} alt={x.alt} loading="lazy" width={1536} height={1024} className="img-zoom size-full object-cover" /></div>
                   <div className="p-5">
                     <h3 className="font-semibold">{x.title}</h3>
                     <p className="mt-1 text-sm leading-relaxed text-ink-muted">{x.text}</p>
@@ -707,10 +707,10 @@ function CorporateLandingPage() {
         <div className={cn(SHELL, "grid items-center gap-16 lg:grid-cols-2")}>
           <div className="relative" data-reveal>
             <div className="relative aspect-[4/5] overflow-hidden rounded-[2rem] shadow-elegant sm:w-4/5">
-              <img src="/images/project-build.jpg" alt="Commercial headquarters delivered by our contracting team" loading="lazy" className="size-full object-cover" />
+              <img src="/images/project-build.jpg" alt="Commercial headquarters delivered by our contracting team" loading="lazy" className="img-zoom size-full object-cover" />
             </div>
             <div className="absolute -bottom-10 right-0 hidden aspect-square w-1/2 overflow-hidden rounded-[2rem] border-8 border-secondary shadow-elegant sm:block">
-              <img src="/images/project-tech.jpg" alt="Operations control room run by our IT team" loading="lazy" className="size-full object-cover" />
+              <img src="/images/project-tech.jpg" alt="Operations control room run by our IT team" loading="lazy" className="img-zoom size-full object-cover" />
             </div>
             <div className="animate-float absolute -left-3 top-10 rounded-2xl border border-ink-border bg-ink/90 p-5 text-ink-foreground shadow-elegant backdrop-blur sm:-left-8">
               <p className="font-serif text-4xl font-semibold text-brand-gradient">1</p>
@@ -805,9 +805,9 @@ function CorporateLandingPage() {
                   key={point.number}
                   data-reveal
                   style={delay(i * 120)}
-                  className="group relative overflow-hidden rounded-lg border border-ink-border bg-ink-soft/70 transition duration-500 hover:-translate-y-2 hover:border-emerald/60"
+                  className="group luxe-card relative overflow-hidden rounded-2xl border border-ink-border bg-ink-soft/70 transition duration-500 hover:-translate-y-2 hover:border-emerald/60"
                 >
-                  {illustration && <div className="aspect-[3/2] overflow-hidden"><img src={illustration.image} alt={illustration.alt} loading="lazy" width={1536} height={1024} className="size-full object-cover" /></div>}
+                  {illustration && <div className="aspect-[3/2] overflow-hidden"><img src={illustration.image} alt={illustration.alt} loading="lazy" width={1536} height={1024} className="img-zoom size-full object-cover" /></div>}
                   <div className="p-7">
                   <div className="absolute inset-x-0 top-0 h-px origin-left scale-x-0 bg-brand-gradient transition-transform duration-700 group-hover:scale-x-100" />
                   <div className="flex items-center justify-between">
@@ -1088,7 +1088,7 @@ function CorporateLandingPage() {
             </DialogHeader>
             <figure className="mt-2">
               <div className="aspect-[16/7] overflow-hidden rounded-lg">
-                <img src={activeServiceModal.image} alt={activeServiceModal.imageAlt} className="size-full object-cover" />
+                <img src={activeServiceModal.image} alt={activeServiceModal.imageAlt} className="img-zoom size-full object-cover" />
               </div>
               <figcaption className="mt-2 text-xs leading-relaxed text-muted-foreground">{activeServiceModal.imageCaption}</figcaption>
             </figure>

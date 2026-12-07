@@ -10,33 +10,89 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as ServicesContractingRouteImport } from './routes/services.contracting'
+import { Route as ServicesHvacRouteImport } from './routes/services.hvac'
+import { Route as ServicesItRouteImport } from './routes/services.it'
+import { Route as ServicesTradingRouteImport } from './routes/services.trading'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ServicesContractingRoute = ServicesContractingRouteImport.update({
+  id: '/services/contracting',
+  path: '/services/contracting',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ServicesHvacRoute = ServicesHvacRouteImport.update({
+  id: '/services/hvac',
+  path: '/services/hvac',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ServicesItRoute = ServicesItRouteImport.update({
+  id: '/services/it',
+  path: '/services/it',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ServicesTradingRoute = ServicesTradingRouteImport.update({
+  id: '/services/trading',
+  path: '/services/trading',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/services/contracting': typeof ServicesContractingRoute
+  '/services/hvac': typeof ServicesHvacRoute
+  '/services/it': typeof ServicesItRoute
+  '/services/trading': typeof ServicesTradingRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/services/contracting': typeof ServicesContractingRoute
+  '/services/hvac': typeof ServicesHvacRoute
+  '/services/it': typeof ServicesItRoute
+  '/services/trading': typeof ServicesTradingRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/services/contracting': typeof ServicesContractingRoute
+  '/services/hvac': typeof ServicesHvacRoute
+  '/services/it': typeof ServicesItRoute
+  '/services/trading': typeof ServicesTradingRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/services/contracting'
+    | '/services/hvac'
+    | '/services/it'
+    | '/services/trading'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/services/contracting'
+    | '/services/hvac'
+    | '/services/it'
+    | '/services/trading'
+  id:
+    | '__root__'
+    | '/'
+    | '/services/contracting'
+    | '/services/hvac'
+    | '/services/it'
+    | '/services/trading'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  ServicesContractingRoute: typeof ServicesContractingRoute
+  ServicesHvacRoute: typeof ServicesHvacRoute
+  ServicesItRoute: typeof ServicesItRoute
+  ServicesTradingRoute: typeof ServicesTradingRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +104,43 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/services/contracting': {
+      id: '/services/contracting'
+      path: '/services/contracting'
+      fullPath: '/services/contracting'
+      preLoaderRoute: typeof ServicesContractingRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/services/hvac': {
+      id: '/services/hvac'
+      path: '/services/hvac'
+      fullPath: '/services/hvac'
+      preLoaderRoute: typeof ServicesHvacRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/services/it': {
+      id: '/services/it'
+      path: '/services/it'
+      fullPath: '/services/it'
+      preLoaderRoute: typeof ServicesItRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/services/trading': {
+      id: '/services/trading'
+      path: '/services/trading'
+      fullPath: '/services/trading'
+      preLoaderRoute: typeof ServicesTradingRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  ServicesContractingRoute: ServicesContractingRoute,
+  ServicesHvacRoute: ServicesHvacRoute,
+  ServicesItRoute: ServicesItRoute,
+  ServicesTradingRoute: ServicesTradingRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

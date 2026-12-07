@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { Link, createFileRoute } from "@tanstack/react-router";
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import {
   ArrowRight,
@@ -31,7 +31,6 @@ import {
   SITE_NAME,
   SITE_TAGLINE,
   WHY_CHOOSE_US_POINTS,
-  type ServiceCardData,
 } from "../components/site/data";
 import { primaryButtonClass } from "../components/site/form-styles";
 import { LogoMark, Wordmark } from "../components/site/Logo";
@@ -41,6 +40,8 @@ import { useReveal } from "../hooks/use-reveal";
 import { cn } from "../lib/utils";
 import { HVAC_IMAGE_STORIES, getDetailReference, PROCESS_IMAGE_STORIES, PARTNER_REFERENCES, PROCESS_REFERENCES, INDUSTRY_REFERENCES, FAQ_REFERENCE } from "@/components/site/service-imagery";
 import { VisualServices } from "@/components/site/VisualServices";
+import { SERVICE_LINKS } from "@/components/site/service-pages";
+import { Button } from "@/components/ui/button";
 
 const SHELL = "mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-12";
 const PAGE_TITLE = "aliyaabdullah.com | Trading, Contracting, HVAC & IT & AI Services";
@@ -88,10 +89,10 @@ const NAV_LINKS = [
 ];
 
 const HERO_PILLARS = [
-  { icon: Ship, title: "Trading", text: "Sourcing, import & export, distribution" },
-  { icon: HardHat, title: "Contracting", text: "Construction, site and project delivery" },
-  { icon: Fan, title: "HVAC", text: "AC installation, repairs & maintenance" },
-  { icon: Cpu, title: "IT & AI Services", text: "Websites, mobile apps, ERP & custom systems" },
+  { id: "trading", icon: Ship, title: "Trading", text: "Sourcing, import & export, distribution" },
+  { id: "contracting", icon: HardHat, title: "Contracting", text: "Construction, site and project delivery" },
+  { id: "hvac", icon: Fan, title: "HVAC", text: "AC installation, repairs & maintenance" },
+  { id: "it", icon: Cpu, title: "IT & AI Services", text: "Websites, mobile apps, ERP & custom systems" },
 ];
 
 const ALL_SUB_SERVICES = SERVICE_VERTICALS.flatMap((v) => v.subServices.map((s) => s.name));
@@ -191,7 +192,6 @@ function CorporateLandingPage() {
   useReveal();
   const [scrolled, setScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [activeServiceModal, setActiveServiceModal] = useState<ServiceCardData | null>(null);
   const [projectFilter, setProjectFilter] = useState<Filter>("all");
   const [servicesTab, setServicesTab] = useState<Filter>("all");
   const [quoteModalOpen, setQuoteModalOpen] = useState(false);
@@ -359,9 +359,9 @@ function CorporateLandingPage() {
 
           <div className="mt-16 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
             {HERO_PILLARS.map((pillar, i) => (
-              <a
+              <Link
                 key={pillar.title}
-                href="#services"
+                to={SERVICE_LINKS.find(item => item.id === pillar.id)?.to ?? '/services/trading'}
                 className="rise group flex items-center gap-4 rounded-2xl border border-ink-border/80 bg-ink/45 p-4 backdrop-blur-md transition duration-300 hover:-translate-y-1 hover:border-emerald/60 hover:bg-ink/60"
                 style={{ animationDelay: `${1000 + i * 120}ms` }}
               >
@@ -373,7 +373,7 @@ function CorporateLandingPage() {
                   <span className="block text-xs text-ink-muted">{pillar.text}</span>
                 </span>
                 <ArrowUpRight className="ml-auto size-4 text-ink-muted transition group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-emerald-light" />
-              </a>
+              </Link>
             ))}
           </div>
         </div>
@@ -489,13 +489,11 @@ function CorporateLandingPage() {
                       ))}
                     </ul>
                     <div className="mt-auto flex items-center justify-between gap-3 pt-7">
-                      <button
-                        onClick={() => setActiveServiceModal(vertical)}
-                        className="inline-flex items-center gap-1.5 text-xs font-bold tracking-[0.14em] uppercase transition hover:text-emerald"
-                      >
-                        Full scope
-                        <ArrowUpRight className="size-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-                      </button>
+                      <Button asChild variant="link" className="h-auto p-0 text-xs font-bold uppercase tracking-[0.14em] hover:text-emerald">
+                        <Link to={SERVICE_LINKS.find(item => item.id === vertical.id)?.to ?? '/services/trading'}>
+                          Full scope <ArrowUpRight className="size-4" />
+                        </Link>
+                      </Button>
                       <button
                         onClick={() => openQuote({ vertical: vertical.id })}
                         className="rounded-full border border-border px-4 py-2 text-xs font-semibold transition duration-300 hover:border-emerald hover:bg-emerald hover:text-accent-foreground"
@@ -1072,63 +1070,6 @@ function CorporateLandingPage() {
           </div>
         </div>
       </footer>
-
-      {/* ------------------------------------------------------------------ */}
-      {/* SERVICE DETAIL MODAL                                               */}
-      {/* ------------------------------------------------------------------ */}
-      <Dialog open={!!activeServiceModal} onOpenChange={(open) => !open && setActiveServiceModal(null)}>
-        {activeServiceModal && (
-          <DialogContent className="max-h-[90vh] max-w-3xl overflow-y-auto rounded-3xl border-border bg-background">
-            <DialogHeader>
-              <span className="text-[10px] font-bold tracking-[0.2em] text-emerald uppercase">{activeServiceModal.badge}</span>
-              <DialogTitle className="font-serif text-3xl font-semibold">{activeServiceModal.title}</DialogTitle>
-              <DialogDescription className="text-xs font-semibold tracking-wide text-muted-foreground uppercase">
-                {activeServiceModal.headline}
-              </DialogDescription>
-            </DialogHeader>
-            <figure className="mt-2">
-              <div className="aspect-[16/7] overflow-hidden rounded-lg">
-                <img src={activeServiceModal.image} alt={activeServiceModal.imageAlt} className="img-zoom size-full object-cover" />
-              </div>
-              <figcaption className="mt-2 text-xs leading-relaxed text-muted-foreground">{activeServiceModal.imageCaption}</figcaption>
-            </figure>
-            <p className="text-sm leading-relaxed text-muted-foreground">{activeServiceModal.fullDesc}</p>
-            <div className="grid grid-cols-3 gap-2">
-              {activeServiceModal.metrics.map((m) => (
-                <div key={m.label} className="rounded-xl bg-secondary p-3 text-center">
-                  <p className="font-serif text-xl font-semibold">{m.value}</p>
-                  <p className="text-[10px] text-muted-foreground">{m.label}</p>
-                </div>
-              ))}
-            </div>
-            <div className="grid gap-3 sm:grid-cols-2">
-              {activeServiceModal.subServices.map((sub) => (
-                <div key={sub.name} className="rounded-xl border border-border bg-card p-4">
-                  <div className="flex items-center gap-2 text-sm font-semibold">
-                    <sub.icon className="size-4 text-emerald" /> {sub.name}
-                  </div>
-                  <p className="mt-1.5 text-xs leading-relaxed text-muted-foreground">{sub.description}</p>
-                </div>
-              ))}
-            </div>
-            <div className="flex items-center justify-between border-t border-border pt-4">
-              <button onClick={() => setActiveServiceModal(null)} className="text-sm font-semibold text-muted-foreground hover:text-foreground">
-                Close
-              </button>
-              <button
-                onClick={() => {
-                  const id = activeServiceModal.id;
-                  setActiveServiceModal(null);
-                  openQuote({ vertical: id });
-                }}
-                className={primaryButtonClass}
-              >
-                Request a quote <ArrowRight className="size-4" />
-              </button>
-            </div>
-          </DialogContent>
-        )}
-      </Dialog>
 
       {/* ------------------------------------------------------------------ */}
       {/* QUOTE MODAL                                                        */}

@@ -1,5 +1,7 @@
 # Roadmap
 
+- [x] Add and verify dedicated Trading, Contracting, HVAC and IT & AI pages linked from the homepage
+
 - [x] Give text-heavy sections distinct reference images and add practical service content
 
 - [x] Add relevant images inside detailed service, process and partnership cards

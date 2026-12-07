@@ -11,8 +11,8 @@ export default defineConfig({
     // Redirect TanStack Start's bundled server entry to src/server.ts (our SSR error wrapper).
     // nitro/vite builds from this
     server: { entry: "server" },
-    // Single static page: prerender so static hosts (e.g. Render) can serve it.
-    pages: [{ path: "/" }],
+    // Prerender every public content page for static hosts such as Render.
+    pages: [{ path: "/" }, { path: "/services/trading" }, { path: "/services/contracting" }, { path: "/services/hvac" }, { path: "/services/it" }],
     prerender: { enabled: true, autoStaticPathsDiscovery: false },
   },
 });
